@@ -1,40 +1,191 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <title>Compare satellite views of cities at night · CoolCode</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="https://coolcode.ca/">← CoolCode.ca</a
+      ><a href="{{SOURCE_URL}}">Source code</a>
+    </header>
+    <main id="main">
+      <h1>{{TITLE}}</h1>
+      <p class="intro">{{DESCRIPTION}}</p>
+      {{COMMITMENTS}}
+      <p id="error" role="alert"></p>
+      <nav class="row pick">
+        <label
+          >Night map
+          <select id="city"></select></label
+        ><button id="random">Another city</button
+        ><a href="#numbers">Search worldwide ↓</a
+        ><a id="share">Link to this view</a>
+      </nav>
+      <div class="pair">
+        <section class="box">
+          <div class="tag">NASA • Suomi NPP • North up</div>
+          <h2 id="title">Langley</h2>
+          <div id="map">
+            <img id="early" alt="2012 night lights" /><img
+              id="late"
+              alt="2016 night lights"
+            />
+            <span id="rule"></span><span id="centre"></span><b id="left">2012</b
+            ><b id="right">2016</b><span class="scale">20 km</span>
+          </div>
+          <label class="split"
+            >Slide between years<input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              id="swipe"
+          /></label>
+          <div class="row">
+            <button id="before">Only 2012</button
+            ><button id="both">Split</button
+            ><button id="after">Only 2016</button
+            ><button id="blink">Blink</button>
+          </div>
+          <p id="note"></p>
+          <small id="coords"></small>
+          <p>
+            Drag the divider or tap a point for approximate coordinates. The
+            circle marks the centre of this 120 × 80 km view. These are
+            composites of many nights. Processing and lighting differ between
+            editions. Use the patterns to explore streets and coastlines.
+          </p>
+          <details>
+            <summary>Original tiles and map credits</summary>
+            <p id="tiles"></p>
+            <p>
+              Adapted from NASA Earth Observatory night maps by Joshua Stevens,
+              using Suomi NPP VIIRS data from Miguel Román, NASA GSFC. Tiles via
+              NASA EOSDIS GIBS. Both views use the same local grid.
+              <a href="https://earthobservatory.nasa.gov/features/NightLights"
+                >How NASA made the maps</a
+              >.
+            </p>
+          </details>
+        </section>
+        <section class="box" id="numbers">
+          <div class="tag">World Bank • Black Marble • 2012–2024</div>
+          <h2>How bright was the whole region?</h2>
+          <p>
+            The lines average satellite observations inside reporting
+            boundaries. These areas can extend far beyond the map. Search either
+            line worldwide while keeping the Canadian map in view.
+          </p>
+          <div class="searches">
+            <div>
+              <label
+                >Solid line<input
+                  id="a"
+                  type="search"
+                  placeholder="Area, province or country"
+              /></label>
+              <div id="aList"></div>
+            </div>
+            <div>
+              <label
+                >Dashed comparison<input
+                  id="b"
+                  type="search"
+                  placeholder="Try Tokyo or London"
+              /></label>
+              <div id="bList"></div>
+            </div>
+          </div>
+          <div class="row">
+            <button id="home">Use map region</button
+            ><button id="remove">Remove comparison</button
+            ><button id="world">Random region</button>
+          </div>
+          <label>Measure<select id="metric"></select></label>
+          <p id="hint"></p>
+          <div id="legend"></div>
+          <svg id="plot" role="img" viewBox="0 0 480 232"></svg>
+          <label
+            >Inspect <output id="year"></output><input id="scrub" type="range"
+          /></label>
+          <p id="change"></p>
+          <details>
+            <summary>Numbers, area IDs and download</summary>
+            <p id="ids"></p>
+            <div class="scroll"><table id="table"></table></div>
+            <a id="csv" download="city-glow.csv"
+              >Download selected series (CSV)</a
+            >
+          </details>
+        </section>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
+      <section class="box">
+        <h2>Try following the light</h2>
+        <div id="ideas" class="row"></div>
+        <p>
+          Try the median in a region with a bright centre and a dark hinterland.
+          Then switch to the mean. A small patch of bright pixels can move the
+          mean substantially while the middle pixel barely changes.
+        </p>
+        <p>
+          Snow, clouds, changes in lamps, flare sites and satellite processing
+          can all affect the result. The sensor sees light travelling upward. A
+          change alone cannot tell you how many people moved in, how much power
+          they used or how dark the sky looked from the ground.
+        </p>
+        <details>
+          <summary>What the numbers mean and where they came from</summary>
+          <p>
+            Adapted and rounded from
+            <a
+              href="https://datacatalog.worldbank.org/search/dataset/0066940/space2stats-monthly-annual-black-marble-nighttime-lights"
+              >World Bank Space2Stats</a
+            >, annual NASA Black Marble statistics by second-level
+            administrative area, under
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a
+            >. Area names follow that release. Some countries have only a broad
+            reporting area. Search by area ID to distinguish duplicates.
+          </p>
+          <p>
+            Radiance uses the published numerical scale. Quality flags refer to
+            observations used in the composite. Clouds can remove observations
+            and some gaps are filled from earlier observations. Missing annual
+            values stay blank in downloads and break the line. These numbers
+            come from a separate product from the two illustrated maps.
+          </p>
+          <a
+            href="https://datacatalogfiles.worldbank.org/ddh-published/0066940/DR0095677/Data_Description_and_Variables.pdf"
+            >Variable guide (PDF)</a
+          >
+          ·
+          <a
+            href="https://datacatalogfiles.worldbank.org/ddh-published/0066940/DR0095685/ntl_adm2_annual.csv"
+            >Original annual CSV (large)</a
+          >
+        </details>
+        <p>
+          Search runs here. Shared links include the map, selected regions, year
+          and measure.
+        </p>
+      </section>
+      <nav class="tools">
+        <a href="/radarscenes/">See Canadian radar scenes</a
+        ><a href="/nightfinder/">Explore the night sky</a
+        ><a href="/eclipseatlas/">Watch a shadow cross Earth</a>
+      </nav>
+      <!-- common-use-links -->
+      <footer>
+        By Jeffrey Dyer · {{ISSUE_LINK}} ·
+        <a href="/datadrawer/">Shuffle historical charts</a>
+      </footer>
+    </main>
+  </body>
 </html>

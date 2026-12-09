@@ -1,0 +1,19 @@
+[
+["langley","Langley",49.105,-122.66,"CAN002014","Find the Fraser River and the line of lights heading east from Metro Vancouver. Langley is in the Greater Vancouver reporting area."],
+["halifax","Halifax",44.65,-63.58,"CAN007008","Trace the harbour between Halifax and Dartmouth. Look north for the airport, then follow the coast."],
+["vancouver","Vancouver",49.28,-123.12,"CAN002014","Look for the dark mountain edge north of Burrard Inlet and the lights stretching south across the border."],
+["abbotsford","Abbotsford",49.05,-122.31,"CAN002013","Follow the valley east toward Chilliwack. Agricultural lighting can be conspicuous at night."],
+["victoria","Victoria",48.43,-123.37,"CAN002003","Follow the Saanich Peninsula toward the islands. The regional series includes much more than downtown."],
+["kelowna","Kelowna",49.89,-119.49,"CAN002007","Trace the edges of Okanagan Lake between the lights."],
+["whitehorse","Whitehorse",60.72,-135.05,"CAN013001","A small bright cluster can sit inside an enormous, mostly dark reporting region. The chart covers Yukon."],
+["calgary","Calgary",51.05,-114.07,"CAN001006","Compare the outer edges of the city. The chart covers Alberta census division 6."],
+["edmonton","Edmonton",53.54,-113.49,"CAN001011","Look for the road network and the cluster around the airport to the south."],
+["fort-mcmurray","Fort McMurray",56.73,-111.38,"CAN001016","Look north of the city for industrial lights. Flaring can affect regional radiance."],
+["winnipeg","Winnipeg",49.89,-97.14,"CAN003011","Follow the road corridors radiating from Winnipeg into the surrounding prairie."],
+["toronto","Toronto",43.66,-79.39,"CAN009046","Lake Ontario cuts a dark curve through the lights. The chart uses the Toronto reporting boundary."],
+["ottawa","Ottawa",45.42,-75.69,"CAN009031","The map includes Gatineau. The regional chart follows Ottawa."],
+["montreal","Montréal",45.5,-73.57,"CAN011078","Look for the island, bridges and ribbons of development beside the St. Lawrence."],
+["quebec","Québec City",46.81,-71.21,"CAN011085","Trace the St. Lawrence past Québec City and Lévis."],
+["sydney","Sydney",46.14,-60.19,"CAN007003","Compare Sydney Harbour with the smaller clusters along the Cape Breton coast."],
+["st-johns","St. John’s",47.56,-52.71,"CAN005001","Find the city at the eastern edge of the Avalon Peninsula."]
+]

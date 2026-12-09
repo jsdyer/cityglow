@@ -1,0 +1,375 @@
+{
+  "url": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_Night_Lights/default/{year}-01-01/500m/7/{y}/{x}.png",
+  "places": [
+    {
+      "slug": "langley",
+      "title": "Langley",
+      "lat": 49.105,
+      "lon": -122.66,
+      "area": "CAN002014",
+      "note": "Find the Fraser River and the line of lights heading east from Metro Vancouver. Langley is in the Greater Vancouver reporting area.",
+      "tiles": [
+        [
+          18,
+          25
+        ]
+      ]
+    },
+    {
+      "slug": "halifax",
+      "title": "Halifax",
+      "lat": 44.65,
+      "lon": -63.58,
+      "area": "CAN007008",
+      "note": "Trace the harbour between Halifax and Dartmouth. Look north for the airport, then follow the coast.",
+      "tiles": [
+        [
+          19,
+          51
+        ],
+        [
+          19,
+          52
+        ],
+        [
+          20,
+          51
+        ],
+        [
+          20,
+          52
+        ]
+      ]
+    },
+    {
+      "slug": "vancouver",
+      "title": "Vancouver",
+      "lat": 49.28,
+      "lon": -123.12,
+      "area": "CAN002014",
+      "note": "Look for the dark mountain edge north of Burrard Inlet and the lights stretching south across the border.",
+      "tiles": [
+        [
+          17,
+          24
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          18,
+          25
+        ]
+      ]
+    },
+    {
+      "slug": "abbotsford",
+      "title": "Abbotsford",
+      "lat": 49.05,
+      "lon": -122.31,
+      "area": "CAN002013",
+      "note": "Follow the valley east toward Chilliwack. Agricultural lighting can be conspicuous at night.",
+      "tiles": [
+        [
+          18,
+          25
+        ],
+        [
+          18,
+          26
+        ]
+      ]
+    },
+    {
+      "slug": "victoria",
+      "title": "Victoria",
+      "lat": 48.43,
+      "lon": -123.37,
+      "area": "CAN002003",
+      "note": "Follow the Saanich Peninsula toward the islands. The regional series includes much more than downtown.",
+      "tiles": [
+        [
+          18,
+          24
+        ],
+        [
+          18,
+          25
+        ]
+      ]
+    },
+    {
+      "slug": "kelowna",
+      "title": "Kelowna",
+      "lat": 49.89,
+      "lon": -119.49,
+      "area": "CAN002007",
+      "note": "Trace the edges of Okanagan Lake between the lights.",
+      "tiles": [
+        [
+          17,
+          26
+        ],
+        [
+          17,
+          27
+        ]
+      ]
+    },
+    {
+      "slug": "whitehorse",
+      "title": "Whitehorse",
+      "lat": 60.72,
+      "lon": -135.05,
+      "area": "CAN013001",
+      "note": "A small bright cluster can sit inside an enormous, mostly dark reporting region. The chart covers Yukon.",
+      "tiles": [
+        [
+          12,
+          19
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          13,
+          20
+        ]
+      ]
+    },
+    {
+      "slug": "calgary",
+      "title": "Calgary",
+      "lat": 51.05,
+      "lon": -114.07,
+      "area": "CAN001006",
+      "note": "Compare the outer edges of the city. The chart covers Alberta census division 6.",
+      "tiles": [
+        [
+          17,
+          28
+        ],
+        [
+          17,
+          29
+        ]
+      ]
+    },
+    {
+      "slug": "edmonton",
+      "title": "Edmonton",
+      "lat": 53.54,
+      "lon": -113.49,
+      "area": "CAN001011",
+      "note": "Look for the road network and the cluster around the airport to the south.",
+      "tiles": [
+        [
+          16,
+          29
+        ]
+      ]
+    },
+    {
+      "slug": "fort-mcmurray",
+      "title": "Fort McMurray",
+      "lat": 56.73,
+      "lon": -111.38,
+      "area": "CAN001016",
+      "note": "Look north of the city for industrial lights. Flaring can affect regional radiance.",
+      "tiles": [
+        [
+          14,
+          30
+        ]
+      ]
+    },
+    {
+      "slug": "winnipeg",
+      "title": "Winnipeg",
+      "lat": 49.89,
+      "lon": -97.14,
+      "area": "CAN003011",
+      "note": "Follow the road corridors radiating from Winnipeg into the surrounding prairie.",
+      "tiles": [
+        [
+          17,
+          36
+        ],
+        [
+          17,
+          37
+        ]
+      ]
+    },
+    {
+      "slug": "toronto",
+      "title": "Toronto",
+      "lat": 43.66,
+      "lon": -79.39,
+      "area": "CAN009046",
+      "note": "Lake Ontario cuts a dark curve through the lights. The chart uses the Toronto reporting boundary.",
+      "tiles": [
+        [
+          20,
+          44
+        ],
+        [
+          20,
+          45
+        ]
+      ]
+    },
+    {
+      "slug": "ottawa",
+      "title": "Ottawa",
+      "lat": 45.42,
+      "lon": -75.69,
+      "area": "CAN009031",
+      "note": "The map includes Gatineau. The regional chart follows Ottawa.",
+      "tiles": [
+        [
+          19,
+          46
+        ]
+      ]
+    },
+    {
+      "slug": "montreal",
+      "title": "Montréal",
+      "lat": 45.5,
+      "lon": -73.57,
+      "area": "CAN011078",
+      "note": "Look for the island, bridges and ribbons of development beside the St. Lawrence.",
+      "tiles": [
+        [
+          19,
+          46
+        ],
+        [
+          19,
+          47
+        ]
+      ]
+    },
+    {
+      "slug": "quebec",
+      "title": "Québec City",
+      "lat": 46.81,
+      "lon": -71.21,
+      "area": "CAN011085",
+      "note": "Trace the St. Lawrence past Québec City and Lévis.",
+      "tiles": [
+        [
+          19,
+          48
+        ]
+      ]
+    },
+    {
+      "slug": "sydney",
+      "title": "Sydney",
+      "lat": 46.14,
+      "lon": -60.19,
+      "area": "CAN007003",
+      "note": "Compare Sydney Harbour with the smaller clusters along the Cape Breton coast.",
+      "tiles": [
+        [
+          19,
+          52
+        ],
+        [
+          19,
+          53
+        ]
+      ]
+    },
+    {
+      "slug": "st-johns",
+      "title": "St. John’s",
+      "lat": 47.56,
+      "lon": -52.71,
+      "area": "CAN005001",
+      "note": "Find the city at the eastern edge of the Avalon Peninsula.",
+      "tiles": [
+        [
+          18,
+          56
+        ],
+        [
+          19,
+          56
+        ]
+      ]
+    }
+  ],
+  "tiles": {
+    "2012-12-19.png": "ae28fc4a231571844a4e31e1bb80f21caaf238d106bca7ebe543963f4e46c4fe",
+    "2012-12-20.png": "318b6aafaf7febecd955860ec99a3508f53b53558c2862c8d09cd733fe9a260c",
+    "2012-13-19.png": "d4c0795a91717050fb793f33d3c898a00023338c785337dbc94db6d900471861",
+    "2012-13-20.png": "394d9563188e60fce0e3635a27f4b67003a08189260a5788a77046e11b977d99",
+    "2012-14-30.png": "4c4d894945184f8fc0628ae129581956aa33f8013f7cd77cfd19a76b16e56bac",
+    "2012-16-29.png": "864f9d77ba6fe4db14ab7ebd00194aca3e7492fe9f8bc97debc46f1b4026b5fb",
+    "2012-17-24.png": "969f9fb66b01af58d48b4b7d4a23110e34a3a92edcbb86e095ee27ca042e8973",
+    "2012-17-25.png": "e8fdf4f8b9d94b3940b8e38d7c1e1ccde9f4b28f2f28a6af519306679b495810",
+    "2012-17-26.png": "5d874129c4efeff857172ceaa19a09226bc0a26699ad4571e471649a0f552ba7",
+    "2012-17-27.png": "89d7fc7478bdba94ecbe645957d68418f9749677e436ea0380006c4ed3dcdb15",
+    "2012-17-28.png": "50a80d0ac865fff8f561071bd86e7790039669dee2e21009896ba4edcf269334",
+    "2012-17-29.png": "b00b53655c959070a32bc9dab0a2eabf9118a5d899283130fbe60de8a9986f26",
+    "2012-17-36.png": "ed229d9deb6f59821d1a3a64163ce6848eb973803ef51d61c34fdc08d42c23f1",
+    "2012-17-37.png": "007e5770bd0835a060c4b892a6e2c57999b28b8ff2060ca0ee4c3a23aece6356",
+    "2012-18-24.png": "5328b0d90622f543ef5b880c32dd0c6a1f122ddb9919cdd22fe9b5ae8440a9c4",
+    "2012-18-25.png": "fbc0c60b3bbd115b635c66401618e51f404e45ff896623f164d05b19746dd772",
+    "2012-18-26.png": "b734dfc9befdd98e88396a0f108884c1a6cfc141dc1f5ff8c4aa7c37616ab470",
+    "2012-18-56.png": "df41927cf0323d6d5674153cfe348d60f2770311672529e9c2abed08969286fb",
+    "2012-19-46.png": "a9cdca2258a50a3c32cebc10ffafb79777b8956a0b67a71a7c6e70fa94ea71c6",
+    "2012-19-47.png": "194a8ef3df2f02f9aca28b0c3176cc336e7837d577bc6e5a84ea39f2bde22d40",
+    "2012-19-48.png": "64eb35feb0636ea79f23556db8f4cf45f155d81c358bdbfc62179f2805d31164",
+    "2012-19-51.png": "d69a4fe3627a946ca8fd7b639d052a35f459f9632afe14b6bd9b3ae5afce07be",
+    "2012-19-52.png": "f2d33b3357037efac534151b2164adfdc4ff5cbb02e5ac0f75ff589a2d85a720",
+    "2012-19-53.png": "ed1622414784c7ef3f8b0b0e71c7e3babd87ff95c68263f56d488a8df5278566",
+    "2012-19-56.png": "aa83fcf6d7d80e87e299258a4ef4469bb82c69dbecc1784b0679e494d6b05fab",
+    "2012-20-44.png": "2f97810d06de82ab0afc899e61c6f70fb9845cd178d7a2da5e523b34d20242cc",
+    "2012-20-45.png": "ae4e7d67382aa97ec5a5af56019c928e9950963b92a72ff02ba4de0a643b4dc9",
+    "2012-20-51.png": "c7a03282f15bd3f9558d51a05ca1d968dbdf48911fd4aefb714777fef12c0e02",
+    "2012-20-52.png": "f19a7443c5d2b231059518c7511b3efba22b8081bd498874ad01f9b8eb29ddbf",
+    "2016-12-19.png": "b33dc2784e79ae08da68bbfb4c1b3bc4509d51605f34be603f0d88bdd21b504e",
+    "2016-12-20.png": "267ecc0bbc276d851b8bbf7265c90549a365ac9e99ebb79c34dd4d36569c61bd",
+    "2016-13-19.png": "ceebd3d8b50765536b7fdbe487726b363b26c97892976c0378841dc406f49bac",
+    "2016-13-20.png": "cc55dce63701def1abed24505c2646fac5b410cd46bbdde12e8adcf62a123f67",
+    "2016-14-30.png": "7d1d7599e5d20b82f45ea881a41d8ea6c5bbd062db1427fc35aab5dfdf9c84d8",
+    "2016-16-29.png": "25c6d704a0116c090b895906452ad7f7eae29046b7277d996e4388e0c0db9e03",
+    "2016-17-24.png": "93ff68ec9ce7a32397197e3d87de6f6f396969dc7f053a427bf7f0a2b9e6c5f3",
+    "2016-17-25.png": "0d979eacf93248dd977af6f094d7bef042ad545a4b4842cfcf280b7dd6b71bc3",
+    "2016-17-26.png": "357c2fc7a006cbc1422584718098fe100e3d1142c0087cbba8cb0197e80c17fd",
+    "2016-17-27.png": "69225cc4280139ba16da441da0687c82abf84611dfd867cb31fe0b7cd7962911",
+    "2016-17-28.png": "1987382530e15120c8e49d67e8b0a9afe45315a62a9928f4951927eba3436e18",
+    "2016-17-29.png": "910754efbfbad75bc4dbdda7d35b486fa42081add090cd995d40d8ed6524d0e0",
+    "2016-17-36.png": "7492f841a04d9ba0320b256602859cc3bd1fdcb196ef2b6a2470331addf41965",
+    "2016-17-37.png": "637fa40366accf29def83dc95fb5b5a4edd6003e16866ec8a0bc7bb882b1b5e2",
+    "2016-18-24.png": "c502a12b0cea3ae1d6cbffc30c07d4ef072a3e22833d467a1f4f67c865ebe498",
+    "2016-18-25.png": "f41df390e42a756531def54f8d9fdb31a712e5a85493ddc837fefd978da88149",
+    "2016-18-26.png": "9f00759791700bca73c9d42f14a28ddf823c5284dce4e98b4cde7ff667581f4f",
+    "2016-18-56.png": "3c112bbf777f6138b6666a5439082913efc287336f1bad8b177bf363fd7b5f8e",
+    "2016-19-46.png": "c30892d0aa44cdd4018ae0d3bb78f6b1267823111403507449e439599a6d942f",
+    "2016-19-47.png": "c0a5ec8d9b773cf7d37fd2ffed763194909b205a7851e7bc55ffdb4325db2c8e",
+    "2016-19-48.png": "0b2df8f51458a6d25d668e823703d738450b4fdf3e5d444465875bd45b0baf57",
+    "2016-19-51.png": "76b085b0533eb48607ac3fb9d8b951fcdb8e8a052ae174f0e1b8669b7ad95857",
+    "2016-19-52.png": "79da08ab359f0d7d20e94c84fb1e1c36614c1a2ecaa09958fe60eb7093dcba6a",
+    "2016-19-53.png": "c13e4a4ee1134c6780dac1e934f2f5a9d185e959cb42f0627101402ab1c11afc",
+    "2016-19-56.png": "a165e1396e3429fa5acef1c3e0b9525ae37e311763229aa0af50d88b9901e7db",
+    "2016-20-44.png": "c606986dabbbff7ecd376ce8f930bfe6213d0f012745e0952790ffb259adc0dc",
+    "2016-20-45.png": "d4a5cfe89cd2af9a7d13d9acb54a6e80d1f88a906c8d63921f249dfa0692ee7f",
+    "2016-20-51.png": "f0a0f494d5740055ca88f0968f45dec7137020a4f53b684e2e3b6c9f1c1af1cb",
+    "2016-20-52.png": "85cd78ab4cb939fd3ff567172fbc388963eaa21bb988dcd67b0d08eb1dc9abdd"
+  }
+}
