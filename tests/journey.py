@@ -7,6 +7,7 @@ def check(p, out, width):
     p.wait_for_function(
         "document.querySelector('#early').naturalWidth===720 && document.querySelector('#late').naturalWidth===720"
     )
+    assert "id=CAN002014" in l("#drawer").get_attribute("href")
     p.screenshot(path=out / f"{width}.png")
     l("#after").click()
     expect(l("#swipe")).to_have_value("0")

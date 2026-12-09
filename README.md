@@ -3,7 +3,7 @@
 By Jeffrey Dyer. Compare Canadian night maps and explore annual satellite observations around the world.
 
 <!-- coolcode:guide -->
-Slide across Langley to follow the Fraser, then switch to Halifax and blink between the two maps. Search two reporting areas below the map and move the year slider. Try comparing the mean with the median to see how strongly a few bright places influence the regional average. The annual chart covers the named administrative area, which can be much larger than the picture.
+Slide across Langley to follow the Fraser, then switch to Halifax and blink between the two maps. For Canadian areas, open the matching mean series in Data Drawer through your selected year. Search two reporting areas below the map and move the year slider. Try comparing the mean with the median to see how strongly a few bright places influence the regional average. The annual chart covers the named administrative area, which can be much larger than the picture.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation

@@ -53,6 +53,16 @@ async function start() {
     key: fold(label(k) + " " + k + " " + (aliases[k] || "")),
   }));
   function save() {
+    $("drawer").hidden = names[a][3] !== "CAN";
+    $("drawer").href =
+      "/datadrawer/?" +
+      new URLSearchParams({
+        drawer: "glow",
+        id: a,
+        from: "2012-01",
+        to: year + "-01",
+      }) +
+      "#explore";
     share({ city: p.slug, split, a, b, m: metric, year });
   }
   function slide(v, persist = true) {
