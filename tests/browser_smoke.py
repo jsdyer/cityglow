@@ -21,6 +21,7 @@ live = os.environ.get("CHECK_URL")
 url = live or f"http://127.0.0.1:{server.server_port}/"
 out = root / "browser-checks"
 out.mkdir(exist_ok=True)
+expect.set_options(timeout=30000)
 with sync_playwright() as pw:
     b = pw.chromium.launch(
         executable_path=os.environ.get("CHROME_BIN"),

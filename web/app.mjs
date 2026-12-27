@@ -1,5 +1,17 @@
 import { $, el, button, svg, get, share, fold, find } from "./ui.mjs";
 import { coords, measure, segments, bounded, fmt } from "./model.mjs";
+import { openLights } from "./lights.mjs";
+const q = new URLSearchParams(location.hash.slice(1));
+const game = !location.hash || q.has("lights");
+let pending;
+if (game) {
+  openLights(q);
+  $("lights-open").onclick = event => {
+    event.preventDefault();
+    pending = $("lights-open").hash;
+    $("lights-open").textContent = "Loading comparison…";
+  };
+}
 const metrics = [
   [
     "Mean radiance",
@@ -24,7 +36,7 @@ async function start() {
     get("maps/index.json"),
     get("regions/index.json"),
   ]);
-  const q = new URLSearchParams(location.hash.slice(1));
+  let starting = game;
   let p = places.find((v) => v.slug === q.get("city")) || places[0],
     a = names[q.get("a")] instanceof Array ? q.get("a") : p.area,
     b = q.has("b")
@@ -63,7 +75,9 @@ async function start() {
         to: year + "-01",
       }) +
       "#explore";
-    share({ city: p.slug, split, a, b, m: metric, year });
+    const state = { city: p.slug, split, a, b, m: metric, year };
+    if (starting) $("share").href = "#" + new URLSearchParams(state);
+    else share(state);
   }
   function slide(v, persist = true) {
     split = v;
@@ -365,6 +379,26 @@ async function start() {
   }
   showMap();
   await refresh();
+  starting = false;
+  if (game) {
+    function compare(hash) {
+      const selection = new URLSearchParams(hash.slice(1));
+      b = selection.get("b");
+      year = Number(selection.get("year"));
+      metric = 0;
+      choose(places.find((v) => v.slug === selection.get("city")));
+      $("numbers").scrollIntoView({block: "start"});
+      $("a").focus({preventScroll:true});
+    }
+    $("lights-open").onclick = (event) => {
+      event.preventDefault();
+      compare($("lights-open").hash);
+    };
+    if (pending) {
+      $("lights-open").textContent = "Compare regions ↓";
+      compare(pending);
+    }
+  }
 }
 start().catch((e) => {
   $("error").textContent = "Could not load the atlas. Reload to try again.";

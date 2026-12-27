@@ -7,17 +7,57 @@
     <title>Compare satellite views of cities at night · CoolCode</title>
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./lights.css" />
     <script type="module" src="./app.mjs"></script>
     {{VISIT_COUNTER}}
   </head>
   <body data-tool-id="{{TOOL_ID}}">
     <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a href="https://coolcode.ca/">← CoolCode.ca</a
-      ><a href="{{SOURCE_URL}}">Source code</a>
-    </header>
     <main id="main">
-      <h1>{{TITLE}}</h1>
+      <div class="glow-title">
+        <h1>{{TITLE}}</h1>
+        <a href="https://coolcode.ca/">← CoolCode.ca</a>
+      </div>
+      <script id="annual-data" type="application/json"><!--annual-seed--></script>
+      <section id="lights" aria-labelledby="lights-title" hidden>
+        <div class="lights-story">
+          <div class="lights-copy">
+            <div class="tag" id="lights-tag"></div>
+            <h2 id="lights-title" tabindex="-1"></h2>
+            <div id="lights-result" role="status" tabindex="-1"></div>
+          </div>
+          <div id="lights-photos"></div>
+          <div id="lights-picks" role="group" aria-label="Pick the first year"></div>
+          <div id="lights-review" hidden>
+            <div id="lights-values"></div>
+            <div class="lights-unit">Annual mean radiance · higher is brighter</div>
+            <svg viewBox="0 0 360 118" id="lights-chart" role="img"></svg>
+            <label>
+              <span id="lights-reading"></span>
+              <input type="range" id="lights-year" aria-label="Compare brightness by year" />
+            </label>
+          </div>
+        </div>
+        <div class="lights-actions">
+          <button type="button" id="lights-next" hidden>Next pair →</button>
+          <button type="button" id="lights-retry" hidden>Play again</button>
+          <button type="button" id="lights-copy">Copy challenge</button>
+          <a id="lights-open" href="#numbers">Compare regions ↓</a>
+        </div>
+        <details>
+          <summary>What counts as brighter?</summary>
+          <p id="lights-areas"></p>
+          <p>We compare the average light seen from space across each reporting area
+          using annual World Bank Black Marble values. The higher number wins that
+          year. Areas can reach well beyond city limits. A change in the lead can
+          reflect either area getting dimmer.</p>
+          <p>NASA’s maps show a fixed window around each city in 2012 or 2016.
+          The slider changes the annual readings below them. Snow, clouds and
+          processing affect the readings. Find the original data and maps below.</p>
+        </details>
+      </section>
+      <div data-coolcode-header></div>
+      <h2 id="explorer">Explore the night maps</h2>
       <p class="intro">{{DESCRIPTION}}</p>
       {{COMMITMENTS}}
       <p id="error" role="alert"></p>
@@ -186,7 +226,7 @@
       </nav>
       <!-- common-use-links -->
       <footer>
-        By Jeffrey Dyer · {{ISSUE_LINK}} ·
+        By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a> · {{ISSUE_LINK}} ·
         <a href="/datadrawer/">Shuffle historical charts</a>
       </footer>
     </main>

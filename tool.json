@@ -11,7 +11,10 @@
     "Halifax",
     "urban growth",
     "satellite",
-    "radiance"
+    "radiance",
+    "Toronto",
+    "Montréal",
+    "night lights quiz"
   ],
   "icon": "satellite",
   "url": "/cityglow/",

@@ -96,6 +96,29 @@ def render_page(page, tool, asset_prefix):
     return add_search_metadata(page, tool, category="EducationalApplication")
 
 
+def lights_seed(stage):
+    """Keep the first interaction independent of the worldwide search index."""
+    read = lambda name: json.loads((stage / name).read_text(encoding="utf-8"))
+    index = read("regions/index.json")
+    canada = read("regions/CAN.json")
+    col = index["fields"].index("ntl_mean")
+    years = index["years"]
+    cities = []
+    seen = set()
+    for place in read("maps/index.json")["places"]:
+        area = place["area"]
+        if area in seen or area not in canada:
+            continue
+        seen.add(area)
+        rows = [canada[area].get(str(y)) for y in years]
+        if all(row and row[col] is not None for row in rows):
+            cities.append(dict(area=area, slug=place["slug"], title=place["title"],
+                               name=index["names"][area][0],
+                               values=[row[col] for row in rows]))
+    return json.dumps(dict(years=years, cities=cities), ensure_ascii=False,
+                      separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -109,6 +132,8 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        if "<!--annual-seed-->" in page:
+            page = page.replace("<!--annual-seed-->", lights_seed(stage))
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"
